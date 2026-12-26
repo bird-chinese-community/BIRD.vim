@@ -15,6 +15,14 @@ call setline(1, [
   \ 'if bt_check_assign(net, 1) then accept;',
   \ 'route net = 10.0.0.0/8{16,24};',
   \ 'route net = ::/0;',
+  \ 'host yes;',
+  \ 'prefix off;',
+  \ 'prefix set peers;',
+  \ 'ignore otc on;',
+  \ 'show radv interfaces',
+  \ 'if defined(evpn_esi) then accept;',
+  \ 'net.evpn_esi',
+  \ 'ignore max length;',
   \ ])
 
 function! s:Group(line, needle) abort
@@ -38,6 +46,14 @@ call assert_equal('bird2BuiltinFunc', s:Group(9, 'bt_check_assign'), 'BIRD test 
 call assert_equal('bird2Prefix', s:Group(10, '10.0.0.0/8{16,24}'), 'IPv4 prefix range')
 call assert_equal('bird2Prefix', s:Group(10, '{16,24}'), 'IPv4 prefix range suffix')
 call assert_equal('bird2Prefix', s:Group(11, '::/0'), 'compressed IPv6 prefix')
+call assert_equal('bird2ConfigKw', s:Group(12, 'host'))
+call assert_equal('bird2ConfigKw', s:Group(13, 'prefix'))
+call assert_equal('bird2Type', s:Group(14, 'prefix set'))
+call assert_equal('bird2BgpPhraseKw', s:Group(15, 'otc'))
+call assert_equal('bird2CliShowPhraseKw', s:Group(16, 'interfaces'))
+call assert_equal('bird2RouteAttr', s:Group(17, 'evpn_esi'))
+call assert_equal('bird2Property', s:Group(18, 'evpn_esi'))
+call assert_equal('bird2RpkiPhraseKw', s:Group(19, 'ignore'))
 
 if !empty(v:errors)
   for error in v:errors
