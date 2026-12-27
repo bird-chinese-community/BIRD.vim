@@ -2,7 +2,7 @@
 
 Author:  BIRD Chinese Community <dev-bird@xmsl.dev>
 License: MPL-2.0
-Version: 1.0.14
+Version: 1.0.15
 
 ==============================================================================
 CONTENTS					*bird2-contents*
@@ -190,6 +190,10 @@ vscode-bird2 ~
 
 ==============================================================================
 CHANGELOG					*bird2-changelog*
+
+1.0.15 (2026-12-27)~
+	- Highlight Direct host and prefix switches, BGP ignore otc,
+	  evpn_esi, and show radv interfaces
 
 1.0.14 (2026-07-19)~
 	- Restore the canonical MPL-2.0 license text in repository metadata and
