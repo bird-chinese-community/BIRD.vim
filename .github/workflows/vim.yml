@@ -29,6 +29,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: rhysd/action-setup-vim@v1
+        env:
+          # Vim 8.2's terminal library probe uses implicit int for main().
+          CFLAGS: ${{ matrix.vim == 'v8.2.0000' && '-std=gnu89' || '' }}
         with:
           version: ${{ matrix.vim }}
       - name: Source syntax
